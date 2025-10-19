@@ -22,7 +22,6 @@ public class SubmissionTestRepo : ISubmissionTestRepo {
 
 
     public async Task<int?> AddNewSubmissionTestCaseAsync(NewSubmissionTestCaseModel submissionTestCase, SqlConnection connection, SqlTransaction transaction) {
-        //SP_SubmissionTestCase_AddNewSubmissionTestCase
         try {
             using (SqlCommand cmd = new("SP_SubmissionTestCase_AddNewSubmissionTestCase", connection, transaction)) {
                 cmd.CommandType = CommandType.StoredProcedure;
@@ -33,7 +32,6 @@ public class SubmissionTestRepo : ISubmissionTestRepo {
                 cmd.Parameters.AddWithValue("@ExecutionTimeMilliseconds", submissionTestCase.ExecutionTimeMilliseconds);
                 cmd.Parameters.AddWithValue("@Output", submissionTestCase.Output);
 
-                // output 
                 var ParmSubmissionTestCaseID = new SqlParameter("@SubmissionTestCaseID", SqlDbType.Int) {
                     Direction = ParameterDirection.Output
                 };

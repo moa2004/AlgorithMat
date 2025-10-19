@@ -25,7 +25,6 @@ public class UserRepo : IUserRepo {
                 cmd.Parameters.AddWithValue("@Username", user.Username);
                 cmd.Parameters.AddWithValue("@Password", user.Password);
 
-                // output 
                 var userID = new SqlParameter("@UserID", SqlDbType.Int) {
                     Direction = ParameterDirection.Output
                 };
@@ -59,7 +58,6 @@ public class UserRepo : IUserRepo {
                 command.Parameters.AddWithValue("@NewPassword", newPassword);
                 command.Parameters.AddWithValue("@UserID", userId);
 
-                // output 
                 var IsSuccess = new SqlParameter("@IsSuccess", SqlDbType.Bit) {
                     Direction = ParameterDirection.Output
                 };
@@ -302,7 +300,6 @@ public class UserRepo : IUserRepo {
                 cmd.Parameters.AddWithValue("@UserID", userId);
                 cmd.Parameters.AddWithValue("@ImagePath", ImagePath);
 
-                // output 
                 var IsSuccess = new SqlParameter("@IsSuccess", SqlDbType.Bit) {
                     Direction = ParameterDirection.Output
                 };
@@ -328,7 +325,6 @@ public class UserRepo : IUserRepo {
                 cmd.Parameters.AddWithValue("@UserID", userId);
                 cmd.Parameters.AddWithValue("@IsActive", isActive);
 
-                // output 
                 var IsSuccess = new SqlParameter("@IsSuccess", SqlDbType.Bit) {
                     Direction = ParameterDirection.Output
                 };

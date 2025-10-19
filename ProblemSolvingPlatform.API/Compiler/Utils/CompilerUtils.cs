@@ -21,8 +21,6 @@ public static class CompilerUtils
         if (f) return compiler;
         return null; 
     }
-
-    // Get all compilers
     public static List<CompilerDTO> GetAllCompilers()
     {
         return Compilers.Values.ToList();

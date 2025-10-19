@@ -70,7 +70,6 @@ public class UserService : IUserService {
             throw new CustomValidationException("UpdateUser", [$"This field is required"]);
 
 
-        // 1 remove the image from the server 
         var user = await _userRepo.GetUserByIdAsync(userId);
         if (user == null) throw new Exception(Constants.ErrorMessages.General);
 
@@ -81,7 +80,6 @@ public class UserService : IUserService {
             if (File.Exists(oldImagePath))
                 File.Delete(oldImagePath);
         }
-        // 2 
         string newpath = await FileService.SaveImageAndGetURL(updateUser.ProfileImage);
         return await _userRepo.UpdateUserInfoByIdAsync(userId, newpath);
     }

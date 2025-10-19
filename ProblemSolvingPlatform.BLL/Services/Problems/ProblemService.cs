@@ -116,7 +116,6 @@ namespace ProblemSolvingPlatform.BLL.Services.Problems {
             errors = errors.Where(kp => kp.Value.Count > 0).ToDictionary();
             if (errors.Count > 0) throw new CustomValidationException(errors);
 
-            // Convert NewProblemDTO to NewProblemModel
             NewProblemModel model = new NewProblemModel() {
                 CompilerName = newProblem.CompilerName,
                 CreatedBy = createdBy,
@@ -211,7 +210,6 @@ namespace ProblemSolvingPlatform.BLL.Services.Problems {
             errors = errors.Where(kp => kp.Value.Count > 0).ToDictionary();
             if (errors.Count > 0) throw new CustomValidationException(errors);
 
-            // Convert UpdateProblemDTO to UpdateProblemModel
             UpdateProblemModel model = new UpdateProblemModel() {
                 ProblemID = updateProblem.ProblemID,
                 Title = updateProblem.Title,

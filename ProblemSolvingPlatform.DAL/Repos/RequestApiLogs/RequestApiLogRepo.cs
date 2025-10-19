@@ -33,7 +33,6 @@ namespace ProblemSolvingPlatform.DAL.Repos.RequestApiLogs {
                     cmd.Parameters.AddWithValue("@StatusCode", newLog.StatusCode);
                     cmd.Parameters.AddWithValue("@ProcessingTimeMS", newLog.ProcessingTimeMS);
 
-                    // output 
                     var logID = new SqlParameter("@RequestApiLogID", SqlDbType.Int) {
                         Direction = ParameterDirection.Output
                     };

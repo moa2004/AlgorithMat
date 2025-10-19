@@ -145,13 +145,11 @@ namespace ProblemSolvingPlatform
         public static void Main(string[] args) {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
 
             builder.Services.AddControllers(options => {
                 options.Filters.Add<TrimStringsActionFilter>();
             });
 
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
 
             builder.Services.AddSwaggerGen(options => {
@@ -168,7 +166,6 @@ namespace ProblemSolvingPlatform
 
 
                 #region authSwagger
-                //Add JWT Bearer token support in Swagger UI
                 options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme {
                     Name = "Authorization",
                     Type = SecuritySchemeType.Http,

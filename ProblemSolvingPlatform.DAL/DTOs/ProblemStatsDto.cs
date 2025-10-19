@@ -18,5 +18,5 @@ public class ProblemStatsDto
     public int UniqueUsersSolved { get; set; }
     public int NumberOfTestCases { get; set; }
     public List<string> Tags { get; set; }
-    public Dictionary<string, int> NumberOfSubmissionsByStatus { get; set; }  // num, wronganser, ... 
+    public Dictionary<string, int> NumberOfSubmissionsByStatus { get; set; }   
 }

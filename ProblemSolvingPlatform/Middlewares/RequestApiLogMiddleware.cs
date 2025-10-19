@@ -61,15 +61,12 @@ namespace ProblemSolvingPlatform.Middlewares {
             using (var responseBody = new MemoryStream()) {
                 context.Response.Body = responseBody;
 
-                // متابعة معالجة الطلب
                 await next(context);
 
-                // حساب وقت المعالجة
                 newLog.ProcessingTimeMS = (int)(DateTime.UtcNow - startTime).TotalMilliseconds;
                 newLog.RequestHeaders = GetHeadersAsString(context.Request.Headers);
                 newLog.ResponseHeaders = GetHeadersAsString(context.Response.Headers);
                 newLog.StatusCode = context.Response.StatusCode;
-                // قراءة body الاستجابة
                 context.Response.Body.Seek(0, SeekOrigin.Begin);
                 newLog.ResponseBody = await new StreamReader(context.Response.Body).ReadToEndAsync();
                 context.Response.Body.Seek(0, SeekOrigin.Begin);

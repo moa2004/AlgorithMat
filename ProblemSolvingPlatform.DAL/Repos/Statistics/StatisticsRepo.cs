@@ -32,9 +32,9 @@ public class StatisticsRepo : IStatisticsRepo
 
         int filterVal = DeletedFilter switch
         {
-            true => 1, // deleted
-            false => 0, // non
-            null => 2 // all
+            true => 1, 
+            false => 0, 
+            null => 2 
         };
 
         cmd.Parameters.AddWithValue("@DeletedFilter", filterVal);
@@ -57,7 +57,6 @@ public class StatisticsRepo : IStatisticsRepo
         if (reader.NextResult() && reader.Read())
             result.NumberOfTags = reader.GetInt32(0);
 
-        // Problems by Tag
         result.NumberOfProblemsByTag = new Dictionary<string, int>();
         if (reader.NextResult())
         {
@@ -65,7 +64,6 @@ public class StatisticsRepo : IStatisticsRepo
                 result.NumberOfProblemsByTag.Add(reader.GetString(0), reader.GetInt32(1));
         }
 
-        // Submissions by Compiler
         result.NumberOfSubmissionsByCompiler = new Dictionary<string, int>();
         if (reader.NextResult())
         {
@@ -73,7 +71,6 @@ public class StatisticsRepo : IStatisticsRepo
                 result.NumberOfSubmissionsByCompiler.Add(reader.GetString(0), reader.GetInt32(1));
         }
 
-        // Submissions by Status
         result.NumberOfSubmissionsByStatus = new Dictionary<string, int>();
         if (reader.NextResult())
         {
@@ -81,7 +78,6 @@ public class StatisticsRepo : IStatisticsRepo
                 result.NumberOfSubmissionsByStatus.Add(((SubmissionStatus)reader.GetByte(0)).ToString(), reader.GetInt32(1));
         }
 
-        // Problems by Difficulty
         result.NumberOfProblemsByDifficulty = new Dictionary<string, int>();
         if (reader.NextResult())
         {
@@ -147,9 +143,9 @@ public class StatisticsRepo : IStatisticsRepo
         };
         int filterVal = DeletedFilter switch
         {
-            true => 1, // deleted
-            false => 0, // non
-            null => 2 // all
+            true => 1, 
+            false => 0, 
+            null => 2 
         };
 
         cmd.Parameters.AddWithValue("@DeletedFilter", filterVal);
@@ -188,9 +184,9 @@ public class StatisticsRepo : IStatisticsRepo
 
         int filterVal = DeletedFilter switch
         {
-            true => 1, // deleted
-            false => 0, // non
-            null => 2 // all
+            true => 1, 
+            false => 0,
+            null => 2 
         };
 
         cmd.Parameters.AddWithValue("@DeletedFilter", filterVal);
@@ -249,9 +245,9 @@ public class StatisticsRepo : IStatisticsRepo
         };
         int filterVal = DeletedFilter switch
         {
-            true => 1, // deleted
-            false => 0, // non
-            null => 2 // all
+            true => 1, 
+            false => 0, 
+            null => 2 
         };
 
         cmd.Parameters.AddWithValue("@DeletedFilter", filterVal);
@@ -284,7 +280,6 @@ public class StatisticsRepo : IStatisticsRepo
                 Level = level
             };
 
-            // Handle streaks
             if (prevDate != null && (date - prevDate.Value).Days == 1)
                 currentStreak++;
             else

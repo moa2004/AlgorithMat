@@ -45,7 +45,6 @@ public class SubmissionService : ISubmissionService {
         _constraintsOption = constraintsOption;
     }
 
-    // general submission 
     public async Task<int?> AddNewSubmission(SubmitDTO submitDTO, int userId) {
         Dictionary<string, List<string>> errors = new Dictionary<string, List<string>>();
         errors["ProblemID"] = [];
@@ -216,7 +215,6 @@ public class SubmissionService : ISubmissionService {
         var submissionsTestCases = await _submissionTestRepo.GetAllDetailedSubmissionTestCasesAsync(submissionId);
 
 
-        // filter the submissionTestCases depending on the user?
         if (submissionsTestCases != null)
         {
             var user = await _userRepo.GetUserByIdAsync(requestedBy);
@@ -228,7 +226,6 @@ public class SubmissionService : ISubmissionService {
 
             if (user.Role != DAL.Models.Enums.Role.System && problemCreatorId.HasValue && problemCreatorId.Value != requestedBy)
             {
-                // filter 
                 submissionsTestCases = submissionsTestCases.Where(a => publicProblemTestCasesIds.Contains(a.TestCaseID)).ToList();
             }
         }

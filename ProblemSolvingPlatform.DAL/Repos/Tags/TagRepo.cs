@@ -30,7 +30,6 @@ namespace ProblemSolvingPlatform.DAL.Repos.Tags {
                         cmd.CommandType = CommandType.StoredProcedure;
 
                         cmd.Parameters.AddWithValue("@Name", newTag.Name);
-                        // output 
                         var ParmTagID = new SqlParameter("@TagID", SqlDbType.Int) {
                             Direction = ParameterDirection.Output
                         };
@@ -64,7 +63,6 @@ namespace ProblemSolvingPlatform.DAL.Repos.Tags {
 
                         cmd.Parameters.AddWithValue("@TagID", tag.TagID);
                         cmd.Parameters.AddWithValue("@Name", tag.Name);
-                        // output 
                         var IsSuccess = new SqlParameter("@IsSuccess", SqlDbType.Bit) {
                             Direction = ParameterDirection.Output
                         };
@@ -90,7 +88,6 @@ namespace ProblemSolvingPlatform.DAL.Repos.Tags {
                         cmd.CommandType = CommandType.StoredProcedure;
 
                         cmd.Parameters.AddWithValue("@TagID", tagID);
-                        // output 
                         var IsSuccess = new SqlParameter("@IsSuccess", SqlDbType.Bit) {
                             Direction = ParameterDirection.Output
                         };

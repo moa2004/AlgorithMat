@@ -57,7 +57,6 @@ public class SubmissionRepo : ISubmissionRepo
                 cmd.Parameters.AddWithValue("@Code", submission.Code);
                 cmd.Parameters.AddWithValue("@VisionScope", submission.VisionScope);
 
-                // output 
                 var ParmSubmissionID = new SqlParameter("@SubmissionID", SqlDbType.Int)
                 {
                     Direction = ParameterDirection.Output
